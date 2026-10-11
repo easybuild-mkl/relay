@@ -1,4 +1,6 @@
-async function handler(request) {
+export const config = { runtime: "edge" };
+
+export default async function handler(request) {
   const url = new URL(request.url);
   const secret = process.env.PATH_SECRET;
   if (!secret || url.searchParams.get("k") !== secret) {
@@ -23,5 +25,3 @@ async function handler(request) {
     headers: { "content-type": r.headers.get("content-type") || "application/json" },
   });
 }
-
-export { handler as GET, handler as POST };
